@@ -1,0 +1,99 @@
+﻿<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Resmi & Portofolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { theme: { extend: { colors: { corpBlue: '#00529C', corpDark: '#00386B', corpOrange: '#F37021' } } } }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased">
+    <div class="bg-corpDark text-white text-xs py-2 px-6">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <span>Portal Informasi, Layanan & Portofolio Digital</span>
+            <div class="space-x-4">
+                <a href="#berita" class="hover:text-corpOrange">Siaran Pers</a>
+                <span>|</span>
+                <a href="/login" class="hover:text-corpOrange font-semibold">Portal Admin</a>
+            </div>
+        </div>
+    </div>
+    <nav class="sticky top-0 z-50 bg-white shadow-sm border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="/" class="flex items-center gap-2">
+                <div class="w-9 h-9 rounded-lg bg-corpBlue flex items-center justify-center text-white font-extrabold text-lg">P</div>
+                <span class="text-xl font-extrabold text-corpBlue">PORTAL<span class="text-corpOrange">WEB</span></span>
+            </a>
+            <div class="hidden md:flex items-center space-x-8 text-sm font-semibold text-slate-700">
+                <a href="#beranda" class="hover:text-corpBlue">Beranda</a>
+                <a href="#layanan" class="hover:text-corpBlue">Portofolio & Layanan</a>
+                <a href="#berita" class="hover:text-corpBlue">Berita Terkini</a>
+            </div>
+            <a href="/admin" class="px-5 py-2.5 rounded-full bg-corpOrange hover:bg-orange-600 text-white text-sm font-bold shadow-sm">Upload Berita</a>
+        </div>
+    </nav>
+    <header id="beranda" class="bg-gradient-to-r from-corpDark via-corpBlue to-blue-700 text-white">
+        <div class="max-w-7xl mx-auto px-6 py-20 md:py-28 grid md:grid-cols-2 gap-12 items-center">
+            <div>
+                <span class="inline-block px-3.5 py-1 rounded-full bg-white/15 text-xs font-bold uppercase mb-5">Inovasi & Transformasi Digital</span>
+                <h1 class="text-4xl md:text-5xl font-extrabold leading-tight mb-6">Melayani dengan Sepenuh Hati, Membangun Solusi Terpercaya.</h1>
+                <p class="text-blue-100 text-lg mb-8">Pusat informasi publikasi kegiatan, dokumentasi portofolio proyek, serta pembaruan berita resmi dalam satu platform.</p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#layanan" class="px-7 py-3.5 rounded-full bg-corpOrange hover:bg-orange-600 text-white font-bold shadow-md">Jelajahi Portofolio</a>
+                    <a href="#berita" class="px-7 py-3.5 rounded-full bg-white text-corpBlue hover:bg-blue-50 font-bold shadow-md">Baca Berita Terbaru</a>
+                </div>
+            </div>
+            <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-8">
+                <h3 class="text-lg font-bold mb-4 border-b border-white/20 pb-3">Akses Cepat Informasi</h3>
+                <ul class="space-y-4 text-sm">
+                    <li class="flex items-start gap-3"><span class="w-6 h-6 rounded-full bg-corpOrange flex items-center justify-center font-bold text-xs shrink-0">1</span><div><strong>Publikasi Berita Real-Time</strong><span class="block text-blue-100">Update artikel dan dokumentasi langsung dari dashboard.</span></div></li>
+                    <li class="flex items-start gap-3"><span class="w-6 h-6 rounded-full bg-corpOrange flex items-center justify-center font-bold text-xs shrink-0">2</span><div><strong>Katalog Proyek & Layanan</strong><span class="block text-blue-100">Transparansi hasil karya dan solusi infrastruktur.</span></div></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+    <section id="layanan" class="max-w-7xl mx-auto px-6 py-20">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+            <span class="text-corpOrange font-bold text-sm uppercase">Portofolio & Karya</span>
+            <h2 class="text-3xl font-extrabold text-corpDark mt-2">Solusi Digital & Proyek Unggulan</h2>
+        </div>
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="bg-white rounded-2xl p-8 shadow-sm border border-slate-200"><div class="w-12 h-12 rounded-xl bg-blue-50 text-corpBlue flex items-center justify-center font-extrabold text-xl mb-6">01</div><h3 class="text-xl font-bold text-corpDark mb-3">Sistem Monitoring Jaringan</h3><p class="text-slate-600 text-sm">Otomasi pemantauan konektivitas real-time dengan integrasi bot Telegram.</p></div>
+            <div class="bg-white rounded-2xl p-8 shadow-sm border border-slate-200"><div class="w-12 h-12 rounded-xl bg-orange-50 text-corpOrange flex items-center justify-center font-extrabold text-xl mb-6">02</div><h3 class="text-xl font-bold text-corpDark mb-3">Virtualisasi & Cloud Server</h3><p class="text-slate-600 text-sm">Implementasi cluster virtualisasi berbasis Proxmox VE & Cloudflare Tunnel.</p></div>
+            <div class="bg-white rounded-2xl p-8 shadow-sm border border-slate-200"><div class="w-12 h-12 rounded-xl bg-blue-50 text-corpBlue flex items-center justify-center font-extrabold text-xl mb-6">03</div><h3 class="text-xl font-bold text-corpDark mb-3">Portal Web & Manajemen Data</h3><p class="text-slate-600 text-sm">Pembangunan portal informasi korporat dan CMS dinamis yang responsif.</p></div>
+        </div>
+    </section>
+    <section id="berita" class="bg-white py-20 border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex justify-between items-end mb-12">
+                <div><span class="text-corpOrange font-bold text-sm uppercase">Informasi Terkini</span><h2 class="text-3xl font-extrabold text-corpDark mt-1">Berita & Siaran Pers</h2></div>
+                <a href="/admin" class="text-sm font-bold text-corpBlue hover:text-corpOrange">+ Tambah Berita Baru →</a>
+            </div>
+            {% if berita %}
+            <div class="grid md:grid-cols-3 gap-8">
+                {% for item in berita %}
+                <article class="bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden flex flex-col justify-between hover:shadow-lg transition">
+                    <div>
+                        {% if item['gambar'] %}<img src="{{ url_for('static', filename='uploads/' + item['gambar']) }}" class="w-full h-52 object-cover">{% endif %}
+                        <div class="p-6">
+                            <div class="flex justify-between text-xs mb-3"><span class="px-3 py-1 rounded-full bg-corpBlue text-white font-bold">{{ item['kategori'] }}</span><span class="text-slate-500">{{ item['tanggal'] }}</span></div>
+                            <h3 class="text-lg font-extrabold text-corpDark mb-2"><a href="/berita/{{ item['id'] }}">{{ item['judul'] }}</a></h3>
+                            <p class="text-slate-600 text-sm line-clamp-3">{{ item['konten'] }}</p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6"><a href="/berita/{{ item['id'] }}" class="text-corpOrange font-bold text-sm">Selengkapnya →</a></div>
+                </article>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="p-12 rounded-2xl bg-slate-50 border border-dashed border-slate-300 text-center">
+                <p class="text-slate-600 mb-4">Belum ada berita yang dipublikasikan.</p>
+                <a href="/admin" class="px-6 py-2.5 rounded-full bg-corpBlue text-white text-sm font-bold">Login Admin untuk Upload Berita</a>
+            </div>
+            {% endif %}
+        </div>
+    </section>
+</body>
+</html>

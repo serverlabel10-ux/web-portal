@@ -1,0 +1,13 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="UTF-8"><title>{{ item['judul'] }}</title><script src="https://cdn.tailwindcss.com"></script></head>
+<body class="bg-slate-50 text-slate-800">
+    <nav class="bg-white border-b py-4 px-6"><div class="max-w-4xl mx-auto flex justify-between"><a href="/" class="font-extrabold text-[#00529C]">PORTAL<span class="text-[#F37021]">WEB</span></a><a href="/#berita" class="text-sm font-bold text-[#00529C]">← Kembali</a></div></nav>
+    <main class="max-w-4xl mx-auto px-6 py-12"><div class="bg-white rounded-2xl shadow-sm border p-8">
+        <div class="flex gap-3 text-xs mb-4"><span class="px-3 py-1 rounded-full bg-[#00529C] text-white font-bold">{{ item['kategori'] }}</span><span class="text-slate-500">{{ item['tanggal'] }}</span></div>
+        <h1 class="text-3xl font-extrabold text-[#00386B] mb-6">{{ item['judul'] }}</h1>
+        {% if item['gambar'] %}<img src="{{ url_for('static', filename='uploads/' + item['gambar']) }}" class="w-full rounded-xl mb-6">{% endif %}
+        <div class="text-slate-700 leading-relaxed whitespace-pre-line">{{ item['konten'] }}</div>
+    </div></main>
+</body>
+</html>

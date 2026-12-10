@@ -1,0 +1,26 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="UTF-8"><title>Dashboard Admin</title><script src="https://cdn.tailwindcss.com"></script></head>
+<body class="bg-slate-50 text-slate-800">
+    <nav class="bg-[#00386B] text-white py-4 px-6"><div class="max-w-6xl mx-auto flex justify-between items-center"><span class="font-extrabold">DASHBOARD <span class="text-[#F37021]">CMS BERITA</span></span><div class="space-x-4 text-sm"><a href="/" target="_blank">Lihat Web</a><a href="/logout" class="px-3 py-1.5 rounded bg-white/10">Logout</a></div></div></nav>
+    <div class="max-w-6xl mx-auto px-6 py-10">
+        {% with messages = get_flashed_messages() %}{% if messages %}<div class="mb-6 p-4 rounded-xl bg-emerald-50 text-emerald-700 text-sm font-semibold">{{ messages[0] }}</div>{% endif %}{% endwith %}
+        <div class="bg-white rounded-2xl shadow-sm border p-8 mb-10">
+            <h2 class="text-xl font-extrabold text-[#00386B] mb-6">Publikasikan Berita Baru</h2>
+            <form method="POST" enctype="multipart/form-data" class="space-y-5">
+                <div class="grid md:grid-cols-2 gap-5">
+                    <div><label class="block text-sm font-semibold mb-1">Judul Berita</label><input type="text" name="judul" required class="w-full px-4 py-2 rounded-lg border"></div>
+                    <div><label class="block text-sm font-semibold mb-1">Kategori</label><select name="kategori" class="w-full px-4 py-2 rounded-lg border"><option>Berita Utama</option><option>Siaran Pers</option><option>Teknologi</option><option>Kegiatan</option></select></div>
+                </div>
+                <div><label class="block text-sm font-semibold mb-1">Gambar Utama</label><input type="file" name="gambar" accept="image/*" class="w-full text-sm"></div>
+                <div><label class="block text-sm font-semibold mb-1">Isi Berita</label><textarea name="konten" rows="5" required class="w-full px-4 py-2 rounded-lg border"></textarea></div>
+                <button type="submit" class="px-7 py-3 rounded-lg bg-[#F37021] text-white font-bold">Publikasikan</button>
+            </form>
+        </div>
+        <div class="bg-white rounded-2xl shadow-sm border overflow-hidden">
+            <table class="w-full text-left text-sm"><thead class="bg-slate-100"><tr><th class="p-4">Judul</th><th class="p-4">Kategori</th><th class="p-4">Tanggal</th><th class="p-4 text-right">Aksi</th></tr></thead>
+            <tbody class="divide-y">{% for item in berita %}<tr><td class="p-4 font-semibold">{{ item['judul'] }}</td><td class="p-4">{{ item['kategori'] }}</td><td class="p-4">{{ item['tanggal'] }}</td><td class="p-4 text-right"><a href="/hapus/{{ item['id'] }}" class="text-red-600 font-bold">Hapus</a></td></tr>{% endfor %}</tbody></table>
+        </div>
+    </div>
+</body>
+</html>
