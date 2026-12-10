@@ -19,7 +19,7 @@
         </div>
         <div class="bg-white rounded-2xl shadow-sm border overflow-hidden">
             <table class="w-full text-left text-sm"><thead class="bg-slate-100"><tr><th class="p-4">Judul</th><th class="p-4">Kategori</th><th class="p-4">Tanggal</th><th class="p-4 text-right">Aksi</th></tr></thead>
-            <tbody class="divide-y">{% for item in berita %}<tr><td class="p-4 font-semibold">{{ item['judul'] }}</td><td class="p-4">{{ item['kategori'] }}</td><td class="p-4">{{ item['tanggal'] }}</td><td class="p-4 text-right"><a href="/hapus/{{ item['id'] }}" class="text-red-600 font-bold">Hapus</a></td></tr>{% endfor %}</tbody></table>
+            <tbody class="divide-y">{% for item in berita %}<tr><td class="p-4 font-semibold">{{ item['judul'] }}</td><td class="p-4">{{ item['kategori'] }}</td><td class="p-4">{{ item['tanggal'] }}</td><td class="p-4 text-right"><form method="POST" action="/hapus/{{ item['id'] }}" class="inline" onsubmit="return confirm('Hapus berita ini?')"><button type="submit" class="text-red-600 font-bold">Hapus</button></form></td></tr>{% endfor %}</tbody></table>
         </div>
     </div>
 </body>
