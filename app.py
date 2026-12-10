@@ -7,13 +7,13 @@ from werkzeug.utils import secure_filename
 BASE_DIR = os.path.abspath(os.path.dirname(__file__))
 
 app = Flask(__name__)
-app.secret_key = 'kunci_rahasia_portal_korporat'
+app.secret_key = os.environ.get('SECRET_KEY', 'dev-only-ganti-di-server')
 app.config['UPLOAD_FOLDER'] = os.path.join(BASE_DIR, 'static', 'uploads')
 app.config['MAX_CONTENT_LENGTH'] = 5 * 1024 * 1024
 DB_PATH = os.path.join(BASE_DIR, 'database.db')
 
-ADMIN_USERNAME = 'admin'
-ADMIN_PASSWORD = 'password123'
+ADMIN_USERNAME = os.environ.get('ADMIN_USERNAME', 'admin')
+ADMIN_PASSWORD = os.environ.get('ADMIN_PASSWORD', 'password123')
 ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg', 'webp'}
 
 def allowed_file(filename):
@@ -39,6 +39,9 @@ def init_db():
     ''')
     conn.commit()
     conn.close()
+
+# Dipanggil saat modul di-load, supaya jalan juga di gunicorn
+init_db()
 
 @app.route('/')
 def index():
@@ -94,7 +97,7 @@ def admin():
     conn.close()
     return render_template('admin.html', berita=daftar_berita)
 
-@app.route('/hapus/<int:id>')
+@app.route('/hapus/<int:id>', methods=['POST'])
 def hapus(id):
     if not session.get('logged_in'):
         return redirect(url_for('login'))
@@ -111,5 +114,4 @@ def hapus(id):
     return redirect(url_for('admin'))
 
 if __name__ == '__main__':
-    init_db()
     app.run(host='127.0.0.1', port=5000, debug=True)
